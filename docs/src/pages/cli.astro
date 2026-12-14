@@ -343,16 +343,17 @@ dex init -y           # Accept all defaults`}
   <div class="command-card">
     <h3>dex dir</h3>
     <div class="synopsis">dex dir [options]</div>
-    <p>Print the dex directory path. By default, prints the task storage directory for the current repository.</p>
+    <p>Print the active task storage directory, including a configured path or a <code>--storage-path</code> override.</p>
     <ul>
       <li><code>-g, --global</code> — Print the global config directory instead</li>
     </ul>
     <Terminal title="Terminal">
       <Code
-        code={`dex dir                # Print task storage path (e.g., /path/to/repo/.dex)
-dex dir --global       # Print global config path (~/.config/dex)
-cd $(dex dir)          # Navigate to task directory
-ls $(dex dir)          # List task directory contents`}
+        code={`dex dir                          # Print active task storage path
+dex dir --storage-path ./tasks   # Print ./tasks for this invocation
+dex dir --global                 # Print global config path (~/.config/dex)
+cd "$(dex dir)"                  # Navigate to task directory
+ls "$(dex dir)"                  # List task directory contents`}
         lang="bash"
         theme="vitesse-black"
       />

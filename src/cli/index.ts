@@ -70,7 +70,7 @@ export async function runCli(
         storagePath: options.storage.getIdentifier(),
       });
     case "dir":
-      return dirCommand(args.slice(1));
+      return dirCommand(args.slice(1), options.storage.getIdentifier());
     case "create":
     case "add":
       return await createCommand(args.slice(1), options);
